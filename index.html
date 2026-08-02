@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>D'oro</title>
+	<link rel="stylesheet" href="styles.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+		integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+		crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<!-- EmailJS SDK -->
+	<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+
+<body>
+	<!-- Intro Loader 3D -->
+	<div id="intro-loader">
+		<div class="intro-content">
+			<h1 class="intro-title">D'oro</h1>
+			<p class="intro-subtitle">Sabor & Energía</p>
+		</div>
+	</div>
+
+	<header class="main-header">
+		<div class="container header-container">
+			<!-- Izquierda: Logo -->
+			<div class="header-logo">
+				<a href="/">
+					<img src="img/logo_doro_transparente.png" alt="D'oro Logo">
+				</a>
+			</div>
+
+			<!-- Centro: Navegación -->
+			<nav class="header-nav">
+				<i class="fa-solid fa-bars" id="mobile-menu-btn"></i>
+				<ul class="menu" id="top-menu">
+					<li><a href="#">Inicio</a></li>
+					<li><a href="#" data-search="Moca Helado">Moca Helado</a></li>
+					<li><a href="#" data-search="Expreso">Expreso</a></li>
+					<li><a href="#" data-search="Capuchino">Capuchino</a></li>
+					<li><a href="#top-products" id="btn-show-all">Más</a></li>
+					<li><a href="#blogs">Blog</a></li>
+				</ul>
+			</nav>
+
+			<!-- Derecha: Acciones de Usuario -->
+			<div class="header-actions">
+				<form class="search-form" id="search-form">
+					<input type="search" id="search-input" placeholder="Buscar..." />
+					<button class="btn-search" type="submit">
+						<i class="fa-solid fa-magnifying-glass"></i>
+					</button>
+				</form>
+
+				<div class="user-trigger" id="user-trigger">
+					<i class="fa-solid fa-user" id="user-icon"></i>
+					<span id="user-name" style="display: none;"></span>
+				</div>
+
+				<div class="cart-trigger" id="cart-trigger">
+					<i class="fa-solid fa-basket-shopping"></i>
+					<span class="number" id="cart-count">0</span>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<section class="hero-slider" id="hero-slider">
+		<div class="slider-track" id="slider-track">
+
+			<!-- Slide 1: Moca Helado -->
+			<div class="slide active-slide">
+				<div class="slide-left" style="background-color: #E8D8CE;">
+					<p class="slide-tag">D'oro es...</p>
+					<h2 class="slide-headline">PURO AMOR<br>AL CAFÉ</h2>
+					<p class="slide-flavor">Moca Helado — Refrescante y cremoso</p>
+					<div class="slide-cta">
+						<a href="#" class="slide-btn-primary btn-hero-cart" data-title="Mocha Helado" data-price="85.00" data-img="img/mocha_hero.png">Ordenar Ahora</a>
+					</div>
+				</div>
+				<div class="slide-right" style="background-color: #D4B89A;">
+					<p class="slide-vertical-name">MOCA HELADO</p>
+					<img src="img/mocha_hero.png" alt="Moca" class="slide-img">
+				</div>
+			</div>
+
+			<!-- Slide 2: Expreso -->
+			<div class="slide">
+				<div class="slide-left" style="background-color: #D4E1D1;">
+					<p class="slide-tag">D'oro es...</p>
+					<h2 class="slide-headline">INTENSIDAD<br>EN CADA SORBO</h2>
+					<p class="slide-flavor">Expreso — Intenso y puro</p>
+					<div class="slide-cta">
+						<a href="#" class="slide-btn-primary btn-hero-cart" data-title="Espresso" data-price="45.00" data-img="img/espresso_hero.png">Ordenar Ahora</a>
+					</div>
+				</div>
+				<div class="slide-right" style="background-color: #B5C9B2;">
+					<p class="slide-vertical-name">EXPRESO</p>
+					<img src="img/espresso_hero.png" alt="Expreso" class="slide-img">
+				</div>
+			</div>
+
+			<!-- Slide 3: Capuchino -->
+			<div class="slide">
+				<div class="slide-left" style="background-color: #F4E7D3;">
+					<p class="slide-tag">D'oro es...</p>
+					<h2 class="slide-headline">SUAVIDAD<br>Y CALIDEZ</h2>
+					<p class="slide-flavor">Capuchino — Suave y cremoso</p>
+					<div class="slide-cta">
+						<a href="#" class="slide-btn-primary btn-hero-cart" data-title="Cappuccino" data-price="65.00" data-img="img/cappuccino_hero.png">Ordenar Ahora</a>
+					</div>
+				</div>
+				<div class="slide-right" style="background-color: #DEC9A8;">
+					<p class="slide-vertical-name">CAPUCHINO</p>
+					<img src="img/cappuccino_hero.png" alt="Capuchino" class="slide-img">
+				</div>
+			</div>
+
+		</div>
+
+		<!-- Slider Controls -->
+		<div class="slider-controls">
+			<div class="slider-dot active-dot" data-index="0"></div>
+			<div class="slider-dot" data-index="1"></div>
+			<div class="slider-dot" data-index="2"></div>
+		</div>
+	</section>
+
+	<main class="main-content">
+		<section class="container container-features">
+			<div class="card-feature">
+				<i class="fa-solid fa-leaf"></i>
+				<div class="feature-content">
+					<span>Granos Seleccionados</span>
+					<p>De las mejores fincas a tu taza</p>
+				</div>
+			</div>
+			<div class="card-feature">
+				<i class="fa-solid fa-wallet"></i>
+				<div class="feature-content">
+					<span>Contrareembolso</span>
+					<p>100% garantía de devolución de dinero</p>
+				</div>
+			</div>
+			<div class="card-feature">
+				<i class="fa-solid fa-paw"></i>
+				<div class="feature-content">
+					<span>Pet Friendly</span>
+					<p>Tu mascota es bienvenida</p>
+				</div>
+			</div>
+			<div class="card-feature">
+				<i class="fa-solid fa-headset"></i>
+				<div class="feature-content">
+					<span>Servicio al cliente 24/7</span>
+					<p>LLámenos 24/7 al 962 401 4408</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="container top-categories">
+			<h1 class="heading-1">Mejores Categorías</h1>
+			<div class="container-categories">
+				<div class="card-category category-moca">
+					<p>Café moca</p>
+					<span>Ver más</span>
+				</div>
+				<div class="card-category category-expreso">
+					<p>Expreso Americano</p>
+					<span>Ver más</span>
+				</div>
+				<div class="card-category category-capuchino">
+					<p>Capuchino</p>
+					<span>Ver más</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- NEW PRODUCT BANNER -->
+		<section class="new-product-banner" id="new-product-banner">
+			<!-- Fondo animado con partículas de café -->
+			<div class="np-bg-text">NUEVO</div>
+			<div class="np-particles">
+				<span class="np-particle"></span>
+				<span class="np-particle"></span>
+				<span class="np-particle"></span>
+				<span class="np-particle"></span>
+				<span class="np-particle"></span>
+			</div>
+
+			<div class="np-left">
+				<div class="np-badge">✦ Edición Especial</div>
+				<h2 class="np-title">Nuevo</h2>
+				<h1 class="np-subtitle">Moca<br>Helado</h1>
+				<p class="np-desc">Descubre nuestra nueva creación fría, una mezcla perfecta de espresso, leche y un toque intenso de chocolate.</p>
+				<div class="np-price-row">
+					<span class="np-price">$5.80</span>
+					<a href="#top-products" class="np-btn-buy">Comprar Ahora →</a>
+				</div>
+			</div>
+
+			<div class="np-center">
+				<div class="np-glow"></div>
+				<img src="img/1.png" alt="Café D'oro" class="np-img">
+			</div>
+
+			<div class="np-right">
+				<div class="np-tag">
+					<i class="fa-solid fa-fire"></i>
+					<span>Trending</span>
+				</div>
+				<div class="np-tag">
+					<i class="fa-solid fa-star"></i>
+					<span>Mejor del mes</span>
+				</div>
+				<div class="np-tag">
+					<i class="fa-solid fa-leaf"></i>
+					<span>100% Natural</span>
+				</div>
+			</div>
+		</section>
+
+		<section class="container top-products" id="top-products">
+			<h1 class="heading-1">Mejores Productos</h1>
+
+			<div class="container-options" id="filter-options">
+				<span class="active" data-filter="destacados">Destacados</span>
+				<span data-filter="recientes">Recientes</span>
+				<span data-filter="vendidos">Más vendidos</span>
+			</div>
+
+			<div class="container-products" id="top-products-container">
+				<!-- Producto 1 -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-irish.jpg" alt="Cafe Irish" />
+						<span class="discount">-13%</span>
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Irish</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$4.60 <span>$5.30</span></p>
+					</div>
+				</div>
+				<!-- Producto 2 -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-ingles.jpg" alt="Cafe incafe-ingles.jpg" />
+						<span class="discount">-22%</span>
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Inglés</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$5.70 <span>$7.30</span></p>
+					</div>
+				</div>
+				<!--  -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-australiano.jpg" alt="Cafe Australiano" />
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+						</div>
+						<h3>Cafe Australiano</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$3.20</p>
+					</div>
+				</div>
+				<!--  -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-helado.jpg" alt="Cafe Helado" />
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Helado</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$5.60</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="gallery">
+			<img src="img/gallery1.jpg" alt="Gallery Img1" class="gallery-img-1" /><img src="img/gallery2.jpg"
+				alt="Gallery Img2" class="gallery-img-2" /><img src="img/gallery3.jpg" alt="Gallery Img3"
+				class="gallery-img-3" /><img src="img/gallery4.jpg" alt="Gallery Img4" class="gallery-img-4" /><img
+				src="img/gallery5.jpg" alt="Gallery Img5" class="gallery-img-5" />
+		</section>
+
+		<section class="container specials">
+			<h1 class="heading-1">Especiales</h1>
+
+			<div class="container-products">
+				<!-- Producto 1 -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-irish.jpg" alt="Cafe Irish" />
+						<span class="discount">-13%</span>
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Irish</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$4.60 <span>$5.30</span></p>
+					</div>
+				</div>
+				<!-- Producto 2 -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-ingles.jpg" alt="Cafe incafe-ingles.jpg" />
+						<span class="discount">-22%</span>
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Inglés</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$5.70 <span>$7.30</span></p>
+					</div>
+				</div>
+				<!--  -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-viena.jpg" alt="Cafe Viena" />
+						<span class="discount">-30%</span>
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+						</div>
+						<h3>Cafe Viena</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$3.85 <span>$5.50</span></p>
+					</div>
+				</div>
+				<!--  -->
+				<div class="card-product">
+					<div class="container-img">
+						<img src="img/cafe-liqueurs.jpg" alt="Cafe Liqueurs" />
+						<div class="button-group">
+							<span>
+								<i class="fa-regular fa-eye"></i>
+							</span>
+							<span>
+								<i class="fa-regular fa-heart"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-code-compare"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-card-product">
+						<div class="stars">
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-solid fa-star"></i>
+							<i class="fa-regular fa-star"></i>
+						</div>
+						<h3>Cafe Liqueurs</h3>
+						<span class="add-cart">
+							<i class="fa-solid fa-basket-shopping"></i>
+						</span>
+						<p class="price">$5.60</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="container blogs" id="blogs">
+			<h1 class="heading-1">Últimos Blogs</h1>
+
+			<div class="container-blogs">
+				<div class="card-blog">
+					<div class="container-img">
+						<img src="img/blog-1.jpg" alt="Imagen Blog 1" />
+						<div class="button-group-blog">
+							<span>
+								<i class="fa-solid fa-magnifying-glass"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-link"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-blog">
+						<h3>El arte de preparar el espresso perfecto</h3>
+						<span>12 Abril 2026</span>
+						<p>
+							Descubre los secretos de nuestros baristas para lograr ese espresso con la crema ideal y el equilibrio perfecto de sabores. Conoce la importancia de la molienda, el tiempo y la temperatura del agua.
+						</p>
+						<div class="btn-read-more">Leer más</div>
+					</div>
+				</div>
+				<div class="card-blog">
+					<div class="container-img">
+						<img src="img/blog-2.jpg" alt="Imagen Blog 2" />
+						<div class="button-group-blog">
+							<span>
+								<i class="fa-solid fa-magnifying-glass"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-link"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-blog">
+						<h3>Diferencias entre Capuchino, Latte y Moca</h3>
+						<span>28 Marzo 2026</span>
+						<p>
+							¿A veces dudas al pedir tu café? Te explicamos de forma sencilla las proporciones exactas de leche, espuma y espresso en cada bebida para que siempre elijas la opción perfecta para tu antojo.
+						</p>
+						<div class="btn-read-more">Leer más</div>
+					</div>
+				</div>
+				<div class="card-blog">
+					<div class="container-img">
+						<img src="img/blog-3.jpg" alt="Imagen Blog 3" />
+						<div class="button-group-blog">
+							<span>
+								<i class="fa-solid fa-magnifying-glass"></i>
+							</span>
+							<span>
+								<i class="fa-solid fa-link"></i>
+							</span>
+						</div>
+					</div>
+					<div class="content-blog">
+						<h3>Cómo conservar tus granos de café</h3>
+						<span>15 Febrero 2026</span>
+						<p>
+							El almacenamiento adecuado es clave para disfrutar de una buena taza de café. Aprende nuestros mejores consejos para guardar tus granos en casa y evitar que pierdan su aroma, cuerpo y propiedades.
+						</p>
+						<div class="btn-read-more">Leer más</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<section id="splash-section" class="splash-section">
+		<h1 class="splash-text">#AMORPORELCAFE</h1>
+		<img src="img/splash_footer.png" alt="Coffee Splash" class="splash-img" style="mix-blend-mode: multiply;">
+	</section>
+
+
+
+	<!-- Cart Overlay -->
+	<div class="cart-overlay" id="cart-overlay"></div>
+
+	<!-- Cart Sidebar -->
+	<div class="cart-sidebar" id="cart-sidebar">
+		<div class="cart-header">
+			<div class="cart-header-left">
+				<i class="fa-solid fa-basket-shopping"></i>
+				<h2>Tu Carrito</h2>
+				<span class="cart-badge" id="cart-badge">0</span>
+			</div>
+			<i class="fa-solid fa-xmark" id="close-cart"></i>
+		</div>
+
+		<div class="cart-items" id="cart-items">
+			<!-- Items renderizados aquí -->
+		</div>
+
+		<div class="cart-footer" id="cart-footer">
+			<div class="cart-summary">
+				<div class="cart-summary-row">
+					<span>Subtotal</span>
+					<span id="cart-subtotal">$0.00</span>
+				</div>
+				<div class="cart-summary-row cart-total-row">
+					<span>Total</span>
+					<span class="total-price" id="cart-total-price">$0.00</span>
+				</div>
+			</div>
+			<button class="btn-checkout" id="btn-checkout">
+				<i class="fa-solid fa-lock"></i> Proceder al Pago
+			</button>
+			<button class="btn-clear-cart" id="btn-clear-cart">
+				<i class="fa-solid fa-trash"></i> Vaciar carrito
+			</button>
+		</div>
+	</div>
+
+	<!-- Toast Container -->
+	<div class="toast-container" id="toast-container"></div>
+
+	<!-- Quick View Modal -->
+	<div class="quick-view-modal" id="quick-view-modal">
+		<div class="quick-view-content">
+			<i class="fa-solid fa-xmark close-quick-view" id="close-quick-view"></i>
+			<div class="quick-view-body">
+				<img src="" alt="" id="qv-img">
+				<div class="qv-info">
+					<h2 id="qv-title">Product Title</h2>
+					<p class="qv-price" id="qv-price">$0.00</p>
+					<p class="qv-desc">Delicioso café preparado con los mejores granos seleccionados. Disfruta de un
+						sabor único y un aroma inigualable en cada taza.</p>
+					<div class="qv-size">
+						<label for="qv-size-select">Tamaño:</label>
+						<select id="qv-size-select">
+							<option value="pequeno">Pequeño</option>
+							<option value="mediano">Mediano (+ $1.50)</option>
+							<option value="grande">Grande (+ $3.00)</option>
+						</select>
+					</div>
+					<button class="btn-checkout" id="qv-add-cart">Añadir al carrito</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Auth Modal -->
+	<div class="auth-modal" id="auth-modal">
+		<div class="auth-content">
+			<i class="fa-solid fa-xmark close-auth" id="close-auth"></i>
+
+			<!-- Formulario Login -->
+			<div class="auth-form-container" id="login-container">
+				<h2>Iniciar Sesión</h2>
+				<form id="login-form">
+					<div class="input-group">
+						<label for="login-email">Correo Electrónico</label>
+						<input type="email" id="login-email" required placeholder="tu@correo.com">
+					</div>
+					<div class="input-group">
+						<label for="login-password">Contraseña</label>
+						<input type="password" id="login-password" required placeholder="********">
+					</div>
+					<button type="submit" class="btn-auth">Entrar</button>
+				</form>
+				<p class="auth-switch">¿No tienes cuenta? <span id="go-to-register">Regístrate aquí</span></p>
+			</div>
+
+			<!-- Formulario Registro -->
+			<div class="auth-form-container" id="register-container" style="display: none;">
+				<h2>Crear Cuenta</h2>
+				<form id="register-form">
+					<div class="input-group">
+						<label for="reg-name">Nombre</label>
+						<input type="text" id="reg-name" required placeholder="Juan Pérez">
+					</div>
+					<div class="input-group">
+						<label for="reg-email">Correo Electrónico</label>
+						<input type="email" id="reg-email" required placeholder="tu@correo.com">
+					</div>
+					<div class="input-group">
+						<label for="reg-address">Dirección de envío</label>
+						<input type="text" id="reg-address" required placeholder="Av. Principal 123">
+					</div>
+					<div class="input-group">
+						<label for="reg-password">Contraseña</label>
+						<input type="password" id="reg-password" required placeholder="********">
+					</div>
+					<button type="submit" class="btn-auth">Registrarse</button>
+				</form>
+				<p class="auth-switch">¿Ya tienes cuenta? <span id="go-to-login">Inicia sesión</span></p>
+			</div>
+
+			<!-- Menu Usuario Logueado (Se muestra si hay sesión) -->
+			<div class="auth-form-container" id="profile-container" style="display: none;">
+				<h2 id="profile-name">Hola, Usuario</h2>
+				<p>Bienvenido a tu panel de control.</p>
+				<ul class="profile-menu">
+					<li id="menu-orders"><i class="fa-solid fa-clock-rotate-left"></i> Historial de órdenes</li>
+					<li id="menu-payments"><i class="fa-solid fa-credit-card"></i> Métodos de pago</li>
+					<li id="menu-wishlist"><i class="fa-solid fa-heart"></i> Lista de deseos</li>
+				</ul>
+				<button class="btn-auth" id="btn-logout" style="background-color: #ff4d4d; margin-top: 2rem;">Cerrar
+					Sesión</button>
+			</div>
+
+			<!-- Panel: Métodos de Pago -->
+			<div class="auth-form-container" id="payments-container" style="display: none;">
+				<button class="btn-back" id="btn-back-payments"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+				<h2>Tus Tarjetas</h2>
+				<div id="cards-list">
+					<!-- Aquí irán las tarjetas dinámicamente -->
+				</div>
+				<form id="add-card-form" style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 2rem;">
+					<h3 style="font-size: 1.6rem; color: var(--dark-color); margin-bottom: 1rem;">Añadir nueva tarjeta
+					</h3>
+					<div class="input-group">
+						<input type="text" id="card-number" required placeholder="0000 0000 0000 0000" maxlength="19">
+					</div>
+					<div style="display: flex; gap: 1rem;">
+						<div class="input-group" style="flex: 1;">
+							<input type="text" id="card-expiry" required placeholder="MM/AA" maxlength="5">
+						</div>
+						<div class="input-group" style="flex: 1;">
+							<input type="text" id="card-cvv" required placeholder="CVV" maxlength="3">
+						</div>
+					</div>
+					<button type="submit" class="btn-auth">Guardar Tarjeta</button>
+				</form>
+			</div>
+
+			<!-- Panel: Historial de Órdenes -->
+			<div class="auth-form-container" id="orders-container" style="display: none;">
+				<button class="btn-back" id="btn-back-orders"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+				<h2>Historial de Órdenes</h2>
+				<div id="orders-list">
+					<!-- Aquí irán las órdenes dinámicamente -->
+				</div>
+			</div>
+
+			<!-- Panel: Lista de Deseos -->
+			<div class="auth-form-container" id="wishlist-container" style="display: none;">
+				<button class="btn-back" id="btn-back-wishlist"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+				<h2>Tu Lista de Deseos</h2>
+				<div id="wishlist-list" style="display: flex; flex-direction: column; gap: 1rem;">
+					<!-- Aquí irán los favoritos dinámicamente -->
+				</div>
+			</div>
+
+			<!-- Menu Admin -->
+			<div class="auth-form-container" id="admin-container" style="display: none;">
+				<h2 id="admin-name">Panel de Administrador</h2>
+				<p>Gestión completa de la tienda.</p>
+				<ul class="profile-menu">
+					<li id="menu-admin-users"><i class="fa-solid fa-users"></i> Lista de Clientes</li>
+					<li id="menu-admin-inventory"><i class="fa-solid fa-box"></i> Inventario de Productos</li>
+				</ul>
+				<button class="btn-auth" id="btn-admin-logout"
+					style="background-color: #ff4d4d; margin-top: 2rem;">Cerrar Sesión</button>
+			</div>
+
+			<!-- Panel Admin: Clientes -->
+			<div class="auth-form-container" id="admin-users-container"
+				style="display: none; max-width: 100%; width: 600px;">
+				<button class="btn-back" id="btn-back-users"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+				<h2>Lista de Clientes</h2>
+				<div class="table-container" style="max-height: 300px; overflow-y: auto; margin-top: 2rem;">
+					<table style="width: 100%; text-align: left; border-collapse: collapse; font-size: 1.4rem;">
+						<thead>
+							<tr style="border-bottom: 2px solid #eee;">
+								<th style="padding: 1rem;">Nombre</th>
+								<th style="padding: 1rem;">Email</th>
+								<th style="padding: 1rem;">Órdenes</th>
+							</tr>
+						</thead>
+						<tbody id="admin-users-list">
+							<!-- Clientes dinámicos -->
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<!-- Panel Admin: Inventario -->
+			<div class="auth-form-container" id="admin-inventory-container"
+				style="display: none; max-width: 100%; width: 600px;">
+				<button class="btn-back" id="btn-back-inventory"><i class="fa-solid fa-arrow-left"></i> Volver</button>
+				<h2>Inventario</h2>
+
+				<form id="add-product-form"
+					style="margin-bottom: 2rem; background: #f9f9f9; padding: 1.5rem; border-radius: 5px;">
+					<h3 style="font-size: 1.6rem; margin-bottom: 1rem;">Añadir Producto</h3>
+					<div class="input-group">
+						<input type="text" id="prod-title" required placeholder="Nombre del producto">
+					</div>
+					<div style="display: flex; gap: 1rem;">
+						<div class="input-group" style="flex: 1;">
+							<input type="number" step="0.01" id="prod-price" required placeholder="Precio ($)">
+						</div>
+						<div class="input-group" style="flex: 1;">
+							<select id="prod-category"
+								style="width: 100%; padding: 1rem; border: 1px solid #ddd; font-size: 1.4rem;">
+								<option value="destacados">Destacados</option>
+								<option value="recientes">Recientes</option>
+								<option value="vendidos">Vendidos</option>
+							</select>
+						</div>
+					</div>
+					<div class="input-group">
+						<input type="text" id="prod-img" required placeholder="Nombre imagen (ej. cafe-irish.jpg)">
+					</div>
+					<button type="submit" class="btn-auth" style="padding: 0.8rem;">Añadir Producto</button>
+				</form>
+
+				<div class="table-container" style="max-height: 300px; overflow-y: auto;">
+					<table style="width: 100%; text-align: left; border-collapse: collapse; font-size: 1.4rem;">
+						<thead>
+							<tr style="border-bottom: 2px solid #eee;">
+								<th style="padding: 1rem;">Producto</th>
+								<th style="padding: 1rem;">Precio</th>
+								<th style="padding: 1rem;">Cat</th>
+								<th style="padding: 1rem;">Acción</th>
+							</tr>
+						</thead>
+						<tbody id="admin-products-list">
+							<!-- Productos dinámicos -->
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+		</div>
+	</div>
+
+	<!-- Checkout Modal -->
+	<div class="auth-modal" id="checkout-modal">
+		<div class="auth-content" style="max-width: 500px;">
+			<i class="fa-solid fa-xmark close-auth" id="close-checkout"></i>
+			<div class="auth-form-container" style="display: block;">
+				<h2>Finalizar Compra</h2>
+				<p style="margin-bottom: 2rem; color: #777; font-size: 1.3rem;">Ingresa tus datos para completar la orden y recibir tu ticket vía WhatsApp.</p>
+				<form id="checkout-form">
+					<div class="input-group">
+						<label for="checkout-whatsapp"><i class="fa-brands fa-whatsapp" style="color: #25D366;"></i> Número de WhatsApp</label>
+						<input type="tel" id="checkout-whatsapp" required placeholder="1234567890">
+					</div>
+					<h3 style="font-size: 1.4rem; margin: 1.5rem 0 1rem; color: var(--dark-color);">Método de Pago</h3>
+					<div style="display: flex; gap: 2rem; margin-bottom: 1.5rem;">
+						<label style="font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+							<input type="radio" name="payment-method" value="tarjeta" checked> Tarjeta Bancaria
+						</label>
+						<label style="font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+							<input type="radio" name="payment-method" value="efectivo"> Efectivo
+						</label>
+					</div>
+
+					<div id="card-details">
+						<div class="input-group">
+							<input type="text" id="checkout-card-number" required placeholder="0000 0000 0000 0000" maxlength="19">
+						</div>
+						<div style="display: flex; gap: 1rem;">
+							<div class="input-group" style="flex: 1;">
+								<input type="text" id="checkout-card-expiry" required placeholder="MM/AA" maxlength="5">
+							</div>
+							<div class="input-group" style="flex: 1;">
+								<input type="password" id="checkout-card-cvv" required placeholder="CVV" maxlength="3">
+							</div>
+						</div>
+					</div>
+
+					<h3 style="font-size: 1.4rem; margin: 1.5rem 0 1rem; color: var(--dark-color);">Facturación</h3>
+					<div style="margin-bottom: 1.5rem;">
+						<label style="font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+							<input type="checkbox" id="require-invoice"> Requiere Factura
+						</label>
+					</div>
+					
+					<div id="invoice-details" style="display: none;">
+						<div class="input-group">
+							<input type="text" id="invoice-rfc" placeholder="RFC">
+						</div>
+						<div class="input-group">
+							<input type="text" id="invoice-name" placeholder="Razón Social">
+						</div>
+						<div class="input-group">
+							<input type="email" id="invoice-email" placeholder="Correo Electrónico">
+						</div>
+					</div>
+
+					<button type="submit" class="btn-auth" style="margin-top: 1rem;"><i class="fa-solid fa-check"></i> Confirmar y Pagar</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Plantilla para impresión de Ticket (oculta por defecto) -->
+	<div id="print-receipt" style="display: none;">
+		<div class="ticket">
+			<div class="ticket-header">
+				<img src="img/logo_doro_transparente.png" alt="Logo" class="ticket-logo">
+				<h2>CAFETERÍA D'ORO</h2>
+				<p>Av. Principal 123, Centro</p>
+				<p>Tel: 962 401 4408</p>
+				<p>RFC Emisor: DORO123456789</p>
+			</div>
+			<div class="ticket-divider">--------------------------------</div>
+			<div class="ticket-meta">
+				<p>Fecha: <span id="ticket-date"></span></p>
+				<p>Ticket #: <span id="ticket-id"></span></p>
+				<p>Cliente: <span id="ticket-client-name">Público General</span></p>
+				<p>RFC: <span id="ticket-client-rfc">XAXX010101000</span></p>
+				<p>Cajero: Caja 1</p>
+				<p>Pago: <span id="ticket-payment-method"></span></p>
+			</div>
+			<div class="ticket-divider">--------------------------------</div>
+			<div class="ticket-items-header">
+				<span class="qty">Cant</span>
+				<span class="desc">Descripción</span>
+				<span class="price">Importe</span>
+			</div>
+			<div class="ticket-divider">--------------------------------</div>
+			<div id="ticket-items"></div>
+			<div class="ticket-divider">--------------------------------</div>
+			<div class="ticket-totals">
+				<p class="total-row"><span>Subtotal:</span> <span id="ticket-subtotal"></span></p>
+				<p class="total-row"><span>IVA (16%):</span> <span id="ticket-tax"></span></p>
+				<h3 class="total-row"><span>TOTAL:</span> <span id="ticket-total"></span></h3>
+			</div>
+			<div class="ticket-divider">--------------------------------</div>
+			<div class="ticket-footer">
+				<p>¡Gracias por tu preferencia!</p>
+				<p>WiFi: doro_cafe | Pass: cafe123</p>
+				<p class="barcode">||| || ||| || ||| || |||</p>
+			</div>
+		</div>
+	</div>
+
+	<!-- GSAP & ScrollTrigger -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+	<script src="app.js"></script>
+</body>
+
+</html>
