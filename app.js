@@ -145,15 +145,28 @@ document.addEventListener('DOMContentLoaded', () => {
     const invoiceInputs = invoiceDetails ? invoiceDetails.querySelectorAll('input') : [];
     
     if (requireInvoice) {
-        requireInvoice.addEventListener('change', (e) => {
-            if(e.target.checked) {
+        const toggleInvoiceFields = (isChecked) => {
+            if(isChecked) {
                 if(invoiceDetails) invoiceDetails.style.display = 'block';
-                invoiceInputs.forEach(input => input.setAttribute('required', 'true'));
+                invoiceInputs.forEach(input => {
+                    input.setAttribute('required', 'true');
+                    input.removeAttribute('disabled');
+                });
             } else {
                 if(invoiceDetails) invoiceDetails.style.display = 'none';
-                invoiceInputs.forEach(input => input.removeAttribute('required'));
+                invoiceInputs.forEach(input => {
+                    input.removeAttribute('required');
+                    input.setAttribute('disabled', 'true');
+                });
             }
+        };
+
+        requireInvoice.addEventListener('change', (e) => {
+            toggleInvoiceFields(e.target.checked);
         });
+
+        // Asegurar el estado inicial correcto al cargar
+        toggleInvoiceFields(requireInvoice.checked);
     }
 
     if (checkoutForm) {
