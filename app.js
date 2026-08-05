@@ -239,10 +239,12 @@ document.addEventListener('DOMContentLoaded', () => {
             waMsg += `%0A%0A¡Gracias por tu preferencia!`;
 
             const waUrl = `https://wa.me/${whatsapp.replace(/[^a-zA-Z0-9]/g, '')}?text=${waMsg}`;
+            
+            // Open window synchronously to avoid popup blockers
+            window.open(waUrl, '_blank');
 
             const proceedWithPostCheckout = () => {
                 window.print();
-                window.open(waUrl, '_blank');
                 cart = [];
                 updateCartUI();
                 checkoutForm.reset();
